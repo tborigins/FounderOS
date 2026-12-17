@@ -16210,7 +16210,7 @@ export interface components {
             locked: boolean;
         };
         /** @enum {string} */
-        SettingsColour: "chart-1" | "chart-2" | "chart-3" | "chart-4" | "chart-5";
+        SettingsColour: "chart-1" | "chart-2" | "chart-3" | "chart-4" | "chart-5" | "chart-6" | "chart-7" | "chart-8" | "glow-emerald" | "glow-mint" | "glow-lime" | "glow-gold" | "glow-amber" | "glow-coral" | "glow-rose" | "glow-magenta";
         SettingsDepartment: {
             /** Format: uuid */
             id: string;

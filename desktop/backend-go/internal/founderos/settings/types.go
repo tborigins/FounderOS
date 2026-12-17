@@ -193,8 +193,10 @@ type ModuleSwitch struct {
 
 // ---- departments ----
 
-// DepartmentColours are the library chart tokens (M12 Q8).
-var DepartmentColours = []string{"chart-1", "chart-2", "chart-3", "chart-4", "chart-5"}
+// DepartmentColours are the department colour tokens: the library chart
+// tokens chart-1 to chart-5 (M12 Q8), plus chart-6 to chart-8 and the eight glow-* tokens, the LibraPoint
+// dark-glass glow palette (Dec 16 2026). chart-1 to chart-5 keep their look.
+var DepartmentColours = []string{"chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "chart-6", "chart-7", "chart-8", "glow-emerald", "glow-mint", "glow-lime", "glow-gold", "glow-amber", "glow-coral", "glow-rose", "glow-magenta"}
 
 // MaxDepartments per workspace.
 const MaxDepartments = 24

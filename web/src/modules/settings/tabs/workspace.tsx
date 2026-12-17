@@ -54,6 +54,7 @@ import { defineSaver, useDraft } from '../drafts';
 import { DemoSection } from './demo-section';
 import {
   DEPARTMENT_COLOURS,
+  DEPARTMENT_COLOUR_LABELS,
   MODULE_LABEL,
   atLeast,
   businessProfileSchema,
@@ -426,7 +427,7 @@ function ModulesCard() {
 
 // ---- departments ----
 
-const colourOptions = DEPARTMENT_COLOURS.map((c, i) => ({ value: c, color: `var(--${c})`, label: `Colour ${i + 1}` }));
+const colourOptions = DEPARTMENT_COLOURS.map((c) => ({ value: c, color: `var(--${c})`, label: DEPARTMENT_COLOUR_LABELS[c] }));
 
 /** W06-17: each department's brain folder, the Brain's mapping editor (the owner edits it). */
 function BrainFoldersCard() {
@@ -496,7 +497,7 @@ function DepartmentsCard() {
           {depts.map((d, i) => (
             <Item key={d.id} size="sm">
               <ItemMedia variant="plain">
-                <Swatch color={`var(--${d.colour_token ?? 'chart-1'})`} label={d.colour_token ?? 'No colour'} size="sm" />
+                <Swatch color={`var(--${d.colour_token ?? 'chart-1'})`} label={DEPARTMENT_COLOUR_LABELS[(d.colour_token ?? '') as DepartmentColour] ?? d.colour_token ?? 'No colour'} size="sm" />
               </ItemMedia>
               <ItemContent>
                 <ItemTitle>{d.name}</ItemTitle>
@@ -636,7 +637,7 @@ function DepartmentForm({
       </Field>
       <Field>
         <FieldLabel>Colour</FieldLabel>
-        <SwatchGroup options={colourOptions} value={colour} onValueChange={(v) => setColour(v as DepartmentColour)} aria-label="Colour" size="sm" />
+        <SwatchGroup options={colourOptions} value={colour} onValueChange={(v) => setColour(v as DepartmentColour)} aria-label="Colour" size="sm" className="dept-colour-grid" />
       </Field>
       {error ? <ErrorLine live>{error}</ErrorLine> : null}
       <div className="flex gap-2">

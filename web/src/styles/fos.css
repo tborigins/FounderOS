@@ -53,3 +53,30 @@
   --kg-dur-turn: 720ms;
   --kg-dur-pulse: 900ms;
 }
+
+/*
+ * LibraPoint department palette (Dec 16 2026): 16 department colours.
+ * chart-1 to chart-8 are the kit's chart colours, unchanged; glow-emerald to glow-magenta are
+ * defined in the kit sheet (glass-base.css). The Settings picker
+ * lays the 16 swatches out as an 8 by 2 grid; each swatch carries a soft glow
+ * (a faint ink halo), stronger on hover and on the chosen one (the kit's
+ * SwatchGroup adds the accent ring on the chosen swatch).
+ */
+.dept-colour-grid {
+  display: grid;
+  grid-template-columns: repeat(8, max-content);
+  gap: 10px 12px;
+  justify-content: start;
+}
+.dept-colour-grid > [role='radio'] {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--g-ink) 28%, transparent));
+}
+.dept-colour-grid > [role='radio']:hover,
+.dept-colour-grid > [role='radio'][data-checked] {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--g-ink) 55%, transparent));
+}
+@media (max-width: 480px) {
+  .dept-colour-grid {
+    grid-template-columns: repeat(4, max-content);
+  }
+}

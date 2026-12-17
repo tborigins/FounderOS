@@ -381,6 +381,16 @@
   --chart-6: var(--g-series-6);
   --chart-7: var(--g-series-7);
   --chart-8: var(--g-series-8);
+  /* LibraPoint department palette (Dec 16 2026): glow-emerald to glow-magenta, luminous
+     colours for the dark-glass grounds. chart-1 to chart-8 are unchanged. */
+  --glow-emerald: #3dffa8;
+  --glow-mint: #8dffd0;
+  --glow-lime: #c6ff5e;
+  --glow-gold: #ffd166;
+  --glow-amber: #ffb347;
+  --glow-coral: #ff8a70;
+  --glow-rose: #ff7ab8;
+  --glow-magenta: #e58cff;
   --sidebar: transparent;
   --sidebar-foreground: var(--g-ink);
   --sidebar-primary: var(--g-accent);
@@ -401,6 +411,19 @@
   --g-badge: var(--g-accent-ink);
   --g-qr-ink: var(--g-ink);
   --g-qr-ground: var(--g-ink-inverse);
+}
+
+/* LibraPoint department palette on the White ground: glow-emerald to glow-magenta
+   darkened so each swatch and ring reads on the light ground. */
+:root[data-ground='white'] {
+  --glow-emerald: #0b8f5a;
+  --glow-mint: #0f8a6a;
+  --glow-lime: #5a8a0a;
+  --glow-gold: #a37a00;
+  --glow-amber: #b86a00;
+  --glow-coral: #c2502f;
+  --glow-rose: #c2387d;
+  --glow-magenta: #9a3fc4;
 }
 
 /* ── 8. Tailwind bridge ──────────────────────────────────────────────────── */
@@ -434,6 +457,14 @@
   --color-chart-6: var(--chart-6);
   --color-chart-7: var(--chart-7);
   --color-chart-8: var(--chart-8);
+  --color-glow-emerald: var(--glow-emerald);
+  --color-glow-mint: var(--glow-mint);
+  --color-glow-lime: var(--glow-lime);
+  --color-glow-gold: var(--glow-gold);
+  --color-glow-amber: var(--glow-amber);
+  --color-glow-coral: var(--glow-coral);
+  --color-glow-rose: var(--glow-rose);
+  --color-glow-magenta: var(--glow-magenta);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);

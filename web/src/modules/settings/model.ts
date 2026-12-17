@@ -107,8 +107,20 @@ export const passwordFormSchema = z
   })
   .refine((v) => v.next === v.confirm, { message: "The two new passwords don't match", path: ['confirm'] });
 
-export const DEPARTMENT_COLOURS = ['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5'] as const;
+export const DEPARTMENT_COLOURS = ['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'chart-6', 'chart-7', 'chart-8', 'glow-emerald', 'glow-mint', 'glow-lime', 'glow-gold', 'glow-amber', 'glow-coral', 'glow-rose', 'glow-magenta'] as const;
 export type DepartmentColour = (typeof DEPARTMENT_COLOURS)[number];
+/**
+ * Names shown on the department colour swatches (tooltips and screen readers), by token.
+ * chart-1 to chart-8 are the kit's chart colours under their usual look; the glow-*
+ * tokens are the LibraPoint dark-glass glow colours (styles/fos.css). chart-9 is
+ * deliberately not a department token: the creature rule treats it as unknown.
+ */
+export const DEPARTMENT_COLOUR_LABELS: Record<DepartmentColour, string> = {
+  'chart-1': 'Ice blue', 'chart-2': 'Cyan', 'chart-3': 'Lavender', 'chart-4': 'Pale sky', 'chart-5': 'Cobalt',
+  'chart-6': 'Slate', 'chart-7': 'Seafoam', 'chart-8': 'Sand',
+  'glow-emerald': 'Emerald', 'glow-mint': 'Mint', 'glow-lime': 'Lime', 'glow-gold': 'Gold',
+  'glow-amber': 'Amber', 'glow-coral': 'Coral', 'glow-rose': 'Rose', 'glow-magenta': 'Magenta',
+};
 
 export const departmentNameSchema = z.string().trim().min(1, 'Name the department').max(80, 'At most 80 characters');
 

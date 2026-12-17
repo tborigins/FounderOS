@@ -188,7 +188,7 @@ var foldAccent = func() map[rune]rune {
 
 func validColour(c *string) error {
 	if c != nil && !slices.Contains(DepartmentColours, *c) {
-		return platform.BadRequest("invalid_colour", "Colour must be one of chart-1 to chart-5.")
+		return platform.BadRequest("invalid_colour", "Colour must be one of chart-1 to chart-16.")
 	}
 	return nil
 }
@@ -267,7 +267,7 @@ func (s *Service) CreateDepartment(ctx context.Context, in DepartmentInput) (Dep
 		return Department{}, err
 	}
 	if in.ColourToken == nil {
-		return Department{}, platform.BadRequest("invalid_colour", "Pick a colour (chart-1 to chart-5).")
+		return Department{}, platform.BadRequest("invalid_colour", "Pick a colour (chart-1 to chart-16).")
 	}
 	if err := validColour(in.ColourToken); err != nil {
 		return Department{}, err

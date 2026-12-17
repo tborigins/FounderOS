@@ -24,10 +24,14 @@ export const PALETTE_SIZE = 16;
 /** Tokens for entries 0..7. */
 export const BASE_TOKENS = ['--kg-ink', '--kg-muted', '--kg-edge', '--kg-accent', '--kg-synapse', '--kg-ground', '--kg-skill', '--kg-person'] as const;
 
+/** The LibraPoint glow tokens (styles/fos.css), department colours beside chart-1 to chart-8.
+ * chart-9 is left out on purpose: the creature rule treats it as unknown. */
+export const GLOW_TOKENS: ReadonlySet<string> = new Set(['glow-emerald', 'glow-mint', 'glow-lime', 'glow-gold', 'glow-amber', 'glow-coral', 'glow-rose', 'glow-magenta']);
+
 /** The token for department slot i (0..7): its colour_token when that is a chart token, else --kg-dept-(i+1). */
 export function deptToken(slot: number, colourToken: string | null | undefined): string {
   const t = (colourToken ?? '').trim();
-  if (/^chart-[1-8]$/.test(t)) return `--${t}`;
+  if (/^chart-[1-8]$/.test(t) || GLOW_TOKENS.has(t)) return `--${t}`;
   return `--kg-dept-${(slot % 8) + 1}`;
 }
 
